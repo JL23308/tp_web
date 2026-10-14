@@ -40,6 +40,24 @@ p {
 	margin: 10px;
 }
 
+.documentation {
+	background-color: green;
+	color: white;
+	padding: 10px;
+}
+
+.documentation a {
+	text-decoration: none;
+	background-color: darkgreen;
+	color: greenyellow;
+	padding: 5px;
+}
+
+.documentation a:hover {
+	background-color: lightgreen;
+	color: darkgreen;
+}
+
 #info {
 	width: 600px;
 	background-color: brown;
