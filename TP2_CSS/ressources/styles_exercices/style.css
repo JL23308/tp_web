@@ -9,3 +9,36 @@
 * {
 	box-sizing: border-box;
 }
+
+body {
+	font-family: Arial, Helvetica, sans-serif;
+	line-height: 1.5em;
+}
+
+header {
+	background-color: dimgray;
+	color: white;
+	text-align: center;
+	font-size: 2em;
+	line-height: 1.2em;
+	margin: 10px;
+	padding: 10px;
+}
+
+section {
+	margin: 10px;
+}
+
+article {
+	margin: 10px;
+	padding: 10px;
+	border: 2px dotted gray;
+}
+
+footer {
+	background-color: dimgray;
+	color: white;
+	text-align: center;
+	margin: 5px;
+	padding: 10px;
+}
