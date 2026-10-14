@@ -120,7 +120,7 @@ th, td {
 tr:nth-child(even) {
 	background-color: lightblue;
 }
-
+    
 tr:last-child {
 	color: blue;
 }
