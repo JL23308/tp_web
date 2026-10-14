@@ -40,10 +40,29 @@ p {
 	margin: 10px;
 }
 
+#info {
+	width: 600px;
+	background-color: brown;
+	color: white;
+	border-radius: 10px;
+	text-align: center;
+	font-size: 1.2em;
+	line-height: 2em;
+	padding: 10px;
+	margin: auto;
+}
+
 article {
 	margin: 10px;
 	padding: 10px;
 	border: 2px dotted gray;
+}
+
+h2 {
+	padding: 10px;
+	background-color: red;
+	border-left: 50px solid black;
+	text-transform: capitalize;
 }
 
 footer {
