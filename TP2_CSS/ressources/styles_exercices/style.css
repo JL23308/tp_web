@@ -29,6 +29,17 @@ section {
 	margin: 10px;
 }
 
+h1 {
+	text-align: center;
+	color: red;
+	font-size: 2em;
+	font-variant: small-caps;
+}
+
+p {
+	margin: 10px;
+}
+
 article {
 	margin: 10px;
 	padding: 10px;
