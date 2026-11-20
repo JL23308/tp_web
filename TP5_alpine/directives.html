@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>AlpineJS - Directives</title>
+	<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+	<style>
+		body {
+			font-family: sans-serif;
+			padding: 2rem;
+			max-width: 800px;
+			margin: auto;
+		}
+		section {
+			border-bottom: 1px solid #ccc;
+			padding-bottom: 1rem;
+			margin-bottom: 1rem;
+		}
+		.rouge {
+			color: red;
+			font-weight: bold;
+		}
+		[x-cloak] {
+			display: none !important;
+		}
+	</style>
+</head>
+<body>
+	<h1>Test des directives Alpine.js</h1>
+
+	<!-- x-data avec une fonction -->
+	<section x-data="helloWord()">
+		<h2>x-data + x-on + x-text</h2>
+		<button @click="display()">Afficher le message</button>
+		<div>Message : <span x-text="messageDisplay"></span></div>
+	</section>
+
+	<!-- x-init -->
+	<section x-data="{ message: '' }" x-init="message = 'Initialisé au chargement !'">
+		<h2>x-init</h2>
+		<p x-text="message"></p>
+	</section>
+
+	<!-- x-show + x-bind:class -->
+	<section x-data="{ open: false, alerte: false }">
+		<h2>x-show et :class</h2>
+		<button @click="open = !open">Afficher / cacher</button>
+		<button @click="alerte = !alerte">Rouge ou pas</button>
+		<p x-show="open" x-transition :class="{ 'rouge': alerte }">Je suis visible !</p>
+	</section>
+
+	<!-- x-model -->
+	<section x-data="{ name: '' }">
+		<h2>x-model</h2>
+		<input type="text" x-model="name" placeholder="Ton prénom">
+		<p>Bonjour, <span x-text="name"></span> !</p>
+	</section>
+
+	<!-- x-for + x-if -->
+	<section x-data="{ fruits: ['pomme', 'poire', 'banane'], nouveau: '' }">
+		<h2>x-for et x-if</h2>
+		<input type="text" x-model="nouveau" @keydown.enter="if (nouveau) { fruits.push(nouveau); nouveau = '' }" placeholder="Ajouter un fruit + Entrée">
+		<ul>
+			<template x-for="(fruit, index) in fruits" :key="index">
+				<li x-text="index + ' : ' + fruit"></li>
+			</template>
+		</ul>
+		<template x-if="fruits.length > 4">
+			<p>Ça commence à faire beaucoup de fruits.</p>
+		</template>
+	</section>
+
+	<!-- x-ref + $refs -->
+	<section x-data>
+		<h2>x-ref</h2>
+		<span x-ref="foo">texte de départ</span>
+		<button @click="$refs.foo.innerText = 'bar'">Changer</button>
+	</section>
+
+	<!-- $watch -->
+	<section x-data="{ compteur: 0, log: '' }" x-init="$watch('compteur', value => log = 'nouvelle valeur : ' + value)">
+		<h2>$watch</h2>
+		<button @click="compteur++">+1</button>
+		<span x-text="compteur"></span>
+		<p x-text="log"></p>
+	</section>
+
+	<!-- $dispatch -->
+	<section x-data="{ recu: '' }" @custom-event="recu = $event.detail.foo">
+		<h2>$dispatch</h2>
+		<button @click="$dispatch('custom-event', { foo: 'bar' })">Envoyer un évènement</button>
+		<p>Reçu : <span x-text="recu"></span></p>
+	</section>
+
+	<script>
+		function helloWord() {
+			return {
+				message: 'Hello Word!',
+				messageDisplay: '',
+				display() {
+					this.messageDisplay = this.message;
+				}
+			}
+		}
+	</script>
+</body>
+</html>
