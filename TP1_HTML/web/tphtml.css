@@ -118,6 +118,14 @@ abbr u {
 	text-align: center;
 }
 
+#ampoule, #ampoule p {
+	text-align: center;
+}
+
+#ampoule img {
+	cursor: pointer;
+}
+
 table, th, td {
     border: 1px solid black;
 }
