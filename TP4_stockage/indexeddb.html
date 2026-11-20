@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<title>[EPUL3A] : IndexedDB</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="./css/style.css" rel="stylesheet">
+	<script src="./js/indexeddb.js" defer></script>
+</head>
+
+<body>
+	<h1>Utiliser l'API IndexedDB</h1>
+
+	<form>
+		<div>
+			<label for="id">Id :</label>
+			<input class="text" id="id" type="number" value="1" min="1">
+		</div>
+		<div>
+			<label for="prenom">Prénom :</label>
+			<input class="text" id="prenom" value="Pierre-Antoine">
+		</div>
+		<div>
+			<label for="mail">Mail :</label>
+			<input class="text" id="mail" value="pierre-antoine.legrand@epul3a.local">
+		</div>
+		<div>
+			<button type="button" id="btnAjouter">Ajouter (add)</button>
+			<button type="button" id="btnModifier">Ajouter / modifier (put)</button>
+			<button type="button" id="btnLire">Lire (get)</button>
+			<button type="button" id="btnSupprimer">Supprimer (delete)</button>
+		</div>
+	</form>
+
+	<div id="resultat">Connexion à la base...</div>
+
+	<h2>Utilisateurs enregistrés</h2>
+	<table border="1" cellpadding="5">
+		<thead>
+			<tr><th>Id</th><th>Prénom</th><th>Mail</th><th>Inscription</th></tr>
+		</thead>
+		<tbody id="liste"></tbody>
+	</table>
+</body>
+</html>
