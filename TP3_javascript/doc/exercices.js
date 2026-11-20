@@ -62,8 +62,17 @@ function Fibonacci(n)
 //		- appelle la fonction Range()
 function Appeler_Range()
 {
-	// A FAIRE
-	
+	const stop = Number(document.forms["range"]["stop"].value);
+	let start = document.forms["range"]["start"].value;
+	let step = document.forms["range"]["step"].value;
+
+	// si le champ est vide on passe undefined pour garder la valeur par défaut
+	start = (start === "") ? undefined : Number(start);
+	step = (step === "") ? undefined : Number(step);
+
+	let tab = Range(stop, start, step);
+
+	document.getElementById("resultat_range").innerHTML = "Range = [" + tab + "]";
 }
 
 
@@ -72,6 +81,18 @@ function Appeler_Range()
 // stop (exclu) avec un pas de step.
 function Range(stop, start=0, step=1)
 {
-	// A FAIRE
+	let tab = [];
 
+	// on ne traite que step > 0, sinon boucle infinie
+	if (step <= 0)
+	{
+		return tab;
+	}
+
+	// si stop <= start la boucle ne fait rien et on renvoie []
+	for (let i = start; i < stop; i += step)
+	{
+		tab.push(i);
+	}
+	return tab;
 }
