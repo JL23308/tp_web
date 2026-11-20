@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<title>[EPUL3A] : Etude JavaScript</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="./css/style.css" rel="stylesheet">
+	<script src="./js/myTheme.js" defer></script>
+</head>
+
+<body>
+	<h1>localStorage : choix du thème</h1>
+
+	<form>
+		<div>
+			<label for="bgtheme">Choisissez un thème (hexa) :</label>
+			<input class="text" id="bgtheme" value="FAFAFA" pattern="[a-fA-F0-9]{6}">
+		</div>
+		<div>
+			<button type="button" id="btnReset">Remettre par défaut</button>
+		</div>
+	</form>
+
+	<p>La couleur est gardée même après avoir fermé le navigateur.
+	Si la page est ouverte dans deux onglets, l'autre onglet se met à jour tout seul (évènement storage).</p>
+</body>
+</html>
