@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<title>[EPUL3A] : Les cookies</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="./css/style.css" rel="stylesheet">
+	<script src="./js/cookies.js" defer></script>
+</head>
+
+<body>
+	<h1>Les cookies en JavaScript</h1>
+	<p>Attention : il faut passer par un serveur (Live Server par ex.) sinon aucun cookie n'est créé.</p>
+
+	<form id="formCookie">
+		<div>
+			<label for="nom">Nom du cookie :</label>
+			<input class="text" id="nom" value="user">
+		</div>
+		<div>
+			<label for="valeur">Valeur :</label>
+			<input class="text" id="valeur" value="Pierre-Antoine">
+		</div>
+		<div>
+			<label for="jours">Expire dans (jours) :</label>
+			<input class="text" id="jours" type="number" value="1" min="1">
+		</div>
+		<div>
+			<button type="button" id="btnCreer">Créer / modifier</button>
+			<button type="button" id="btnLire">Lire</button>
+			<button type="button" id="btnSupprimer">Supprimer</button>
+			<button type="button" id="btnListe">Lister tous les cookies</button>
+		</div>
+	</form>
+
+	<div id="resultat">Aucune action pour le moment</div>
+</body>
+</html>
