@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<title>Formulaire de contact</title>
+	<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+	<style>
+		body {
+			font-family: sans-serif;
+			padding: 2rem;
+			max-width: 600px;
+		}
+		label {
+			display: block;
+			margin-bottom: 0.25rem;
+			font-weight: bold;
+		}
+		input, textarea {
+			width: 100%;
+			padding: 0.5rem;
+			margin-bottom: 1rem;
+			border: 1px solid #ccc;
+			border-radius: 4px;
+			box-sizing: border-box;
+		}
+		.error {
+			color: red;
+			font-size: 0.9rem;
+			margin-top: -0.75rem;
+			margin-bottom: 0.75rem;
+		}
+		button {
+			padding: 0.5rem 1rem;
+			background-color: #007bff;
+			color: white;
+			border: none;
+			border-radius: 4px;
+			cursor: pointer;
+		}
+		button:hover {
+			background-color: #0056b3;
+		}
+	</style>
+</head>
+<body x-data="contactForm()">
+	<h2>Contactez-nous</h2>
+
+	<form @submit.prevent="submit">
+		<div>
+			<label for="email">Email</label>
+			<input type="email" id="email" x-model="email">
+			<template x-if="errors.email">
+				<div class="error" x-text="errors.email"></div>
+			</template>
+		</div>
+
+		<div>
+			<label for="phone">Téléphone</label>
+			<input type="tel" id="phone" x-model="phone" placeholder="ex : 0612345678">
+			<template x-if="errors.phone">
+				<div class="error" x-text="errors.phone"></div>
+			</template>
+		</div>
+
+		<div>
+			<label for="message">Message</label>
+			<textarea id="message" rows="5" x-model="message"></textarea>
+			<template x-if="errors.message">
+				<div class="error" x-text="errors.message"></div>
+			</template>
+		</div>
+
+		<button type="submit">Envoyer</button>
+	</form>
+
+	<template x-if="successMessage">
+		<p style="color: green; margin-top: 1rem;" x-text="successMessage"></p>
+	</template>
+
+	<script>
+		function contactForm() {
+			return {
+				email: '',
+				phone: '',
+				message: '',
+				errors: {},
+				successMessage: '',
+
+				validateEmail(email) {
+					const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+					return regex.test(email);
+				},
+
+				validatePhone(phone) {
+					// format FR : 0X XX XX XX XX (on enleve les espaces avant)
+					const regex = /^0[1-9](\d{2}){4}$/;
+					return regex.test(phone.replace(/\s/g, ''));
+				},
+
+				submit() {
+					this.errors = {};
+					this.successMessage = '';
+
+					if (!this.validateEmail(this.email)) {
+						this.errors.email = "Adresse email invalide.";
+					}
+					if (!this.validatePhone(this.phone)) {
+						this.errors.phone = "Numéro de téléphone invalide (format : 06XXXXXXXX).";
+					}
+					if (!this.message.trim()) {
+						this.errors.message = "Le message ne peut pas être vide.";
+					}
+
+					if (Object.keys(this.errors).length === 0) {
+						// pas de serveur, on simule l'envoi
+						this.successMessage = "Message envoyé avec succès !";
+						this.email = '';
+						this.phone = '';
+						this.message = '';
+					}
+				}
+			}
+		}
+	</script>
+</body>
+</html>
