@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>AlpineJS - Sidebar</title>
+	<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+	<style>
+		body {
+			margin: 0;
+			font-family: sans-serif;
+			background-color: #d1d5db;
+			color: #1f2937;
+		}
+		header {
+			border-top: 4px solid #1d4ed8;
+			background-color: white;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+		}
+		nav.container {
+			max-width: 960px;
+			margin: 0 auto;
+			padding: 1rem;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+		.sidebar {
+			position: fixed;
+			top: 0;
+			left: 0;
+			background-color: white;
+			border-right: 1px solid #ccc;
+			height: 100%;
+			width: 12rem;
+			z-index: 1000;
+			padding-top: 1rem;
+		}
+		.close-zone {
+			display: flex;
+			justify-content: flex-end;
+		}
+		.close-btn {
+			font-size: 1.5rem;
+			margin-right: 0.75rem;
+			background: none;
+			border: none;
+			cursor: pointer;
+		}
+		.sidebar ul {
+			list-style: none;
+			padding: 0;
+			margin-top: 1rem;
+		}
+		.sidebar a {
+			display: flex;
+			align-items: center;
+			padding: 0.75rem 1rem;
+			text-decoration: none;
+			color: inherit;
+			transition: background-color 0.2s ease;
+		}
+		.sidebar a:hover {
+			background-color: #e5e7eb;
+		}
+		.sidebar svg {
+			margin-right: 0.5rem;
+			fill: #4b5563;
+		}
+		.menu-button {
+			background: none;
+			border: none;
+			cursor: pointer;
+			padding: 0.5rem;
+		}
+		[x-cloak] {
+			display: none !important;
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<nav class="container" x-data="{ sidebarOpen: false }">
+			<button class="menu-button" @click="sidebarOpen = true" aria-label="Ouvrir le menu">
+				<svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24">
+					<path d="M4 5h16a1 1 0 010 2H4a1 1 0 110-2zm0 6h16a1 1 0 010 2H4a1 1 0 010-2zm0 6h16a1 1 0 010 2H4a1 1 0 010-2z"/>
+				</svg>
+			</button>
+			<span>Mon site</span>
+
+			<!-- Sidebar -->
+			<div class="sidebar" x-show="sidebarOpen" x-cloak x-transition
+				@click.outside="sidebarOpen = false">
+				<div class="close-zone">
+					<button class="close-btn" @click="sidebarOpen = false" aria-label="Fermer le menu">&times;</button>
+				</div>
+				<ul>
+					<li>
+						<a href="#">
+							<svg viewBox="0 0 24 24" width="24" height="24">
+								<path d="M12 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm9 11a1 1 0 0 1-2 0v-2a3 3 0 0 0-3-3H8a3 3 0 0 0-3 3v2a1 1 0 0 1-2 0v-2a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v2z"/>
+							</svg>
+							<span>Compte</span>
+						</a>
+					</li>
+					<li>
+						<a href="#">
+							<svg viewBox="0 0 24 24" width="24" height="24">
+								<path d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11 2h2v3h-2zM11 19h2v3h-2zM2 11h3v2H2zM19 11h3v2h-3z"/>
+							</svg>
+							<span>Paramètres</span>
+						</a>
+					</li>
+					<li>
+						<a href="#">
+							<svg viewBox="0 0 24 24" width="24" height="24">
+								<path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+							</svg>
+							<span>Déconnexion</span>
+						</a>
+					</li>
+				</ul>
+			</div>
+			<!-- Fin Sidebar -->
+		</nav>
+	</header>
+</body>
+</html>
