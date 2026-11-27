@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Todo List - Alpine.js</title>
+	<link rel="stylesheet" href="css/style.css">
+	<script src="js/cookies.js"></script>
+	<script src="js/app.js"></script>
+	<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+</head>
+<body>
+	<div class="app" x-data="todoApp()" :class="{ dark: darkMode, dyslexie: dyslexie }" x-cloak>
+		<div class="boite">
+			<h1>Ma Todo List</h1>
+
+			<div class="prefs">
+				<button @click="darkMode = !darkMode" :class="{ actif: darkMode }"
+					x-text="darkMode ? 'Thème clair' : 'Thème sombre'"></button>
+				<button @click="dyslexie = !dyslexie" :class="{ actif: dyslexie }">
+					Lecture facilitée
+				</button>
+				<button @click="reinitialiserPrefs()">Préférences par défaut</button>
+			</div>
+
+			<form class="ajout" @submit.prevent="ajouter()">
+				<input type="text" x-model="nouvelle" placeholder="Nouvelle tâche..." aria-label="Nouvelle tâche">
+				<button type="submit">Ajouter</button>
+			</form>
+
+			<p class="vide" x-show="taches.length === 0">Aucune tâche pour l'instant.</p>
+
+			<ul class="taches">
+				<template x-for="tache in taches" :key="tache.id">
+					<li :class="{ faite: tache.faite }">
+						<input type="checkbox" x-model="tache.faite" :aria-label="'Valider ' + tache.texte">
+						<span x-text="tache.texte"></span>
+						<button @click="supprimer(tache.id)" aria-label="Supprimer">Supprimer</button>
+					</li>
+				</template>
+			</ul>
+
+			<div class="stats" x-show="taches.length > 0">
+				<p>
+					<span x-text="taches.length"></span> tâche(s) -
+					<span x-text="nbFaites"></span> faite(s) -
+					<span x-text="nbRestantes"></span> restante(s)
+					(<span x-text="pourcentage"></span> %)
+				</p>
+				<button @click="supprimerFaites()" x-show="nbFaites > 0">Supprimer les tâches faites</button>
+			</div>
+		</div>
+	</div>
+</body>
+</html>
