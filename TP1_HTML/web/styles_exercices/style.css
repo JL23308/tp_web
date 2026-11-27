@@ -1,0 +1,134 @@
+/*
+	Nom : style.css
+	Créé le 14/10/2026
+	Description :
+        TP css
+    Auteur : Sithi Jean-Luck
+*/
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	font-family: Arial, Helvetica, sans-serif;
+	line-height: 1.5em;
+	background-color: #e3f6ee;
+}
+
+header {
+	background-color: dimgray;
+	color: white;
+	text-align: center;
+	font-size: 2em;
+	line-height: 1.2em;
+	margin: 10px;
+	padding: 10px;
+}
+
+section {
+	margin: 10px;
+}
+
+h1 {
+	text-align: center;
+	color: red;
+	font-size: 2em;
+	font-variant: small-caps;
+}
+
+p {
+	margin: 10px;
+}
+
+.documentation {
+	background-color: green;
+	color: white;
+	padding: 10px;
+}
+
+.documentation a {
+	text-decoration: none;
+	background-color: darkgreen;
+	color: greenyellow;
+	padding: 5px;
+}
+
+.documentation a:hover {
+	background-color: lightgreen;
+	color: darkgreen;
+}
+
+#info {
+	width: 600px;
+	background-color: brown;
+	color: white;
+	border-radius: 10px;
+	text-align: center;
+	font-size: 1.2em;
+	line-height: 2em;
+	padding: 10px;
+	margin: auto;
+}
+
+article {
+	margin: 10px;
+	padding: 10px;
+	border: 2px dotted gray;
+}
+
+h2 {
+	padding: 10px;
+	background-color: red;
+	border-left: 50px solid black;
+	text-transform: capitalize;
+}
+
+.code {
+	font-family: courier;
+	background-color: #eeeeee;
+	border: 1px solid #cccccc;
+	border-radius: 4px;
+}
+
+pre {
+	margin: 10px;
+	padding: 10px;
+}
+
+table {
+	width: 60%;
+	margin: auto;
+}
+
+tr {
+	height: 2em;
+}
+
+th {
+	background-color: darkblue;
+	color: white;
+	height: 3em;
+}
+
+th, td {
+	border: 1px solid black;
+	padding: 10px;
+	text-align: center;
+}
+
+tr:nth-child(even) {
+	background-color: lightblue;
+}
+    
+tr:last-child {
+	color: blue;
+}
+
+footer {
+	background-color: dimgray;
+	color: white;
+	text-align: center;
+	margin: 5px;
+	padding: 10px;
+}
