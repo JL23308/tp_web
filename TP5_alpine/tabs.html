@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>AlpineJS - Onglets</title>
+	<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+	<style>
+		body {
+			background-color: #e5e7eb;
+			color: #1f2937;
+			font-family: sans-serif;
+			margin: 0;
+		}
+		.container {
+			max-width: 960px;
+			margin: 2rem auto;
+			padding: 1rem;
+		}
+		ul.tabs {
+			display: flex;
+			border-bottom: 1px solid #ccc;
+			margin-top: 1.5rem;
+			padding-left: 0;
+		}
+		ul.tabs li {
+			margin-right: 0.5rem;
+			list-style: none;
+		}
+		ul.tabs a {
+			display: inline-block;
+			padding: 0.5rem 1rem;
+			text-decoration: none;
+			font-weight: 600;
+			color: #3b82f6;
+			border-radius: 0.25rem 0.25rem 0 0;
+		}
+		ul.tabs a:hover {
+			color: #1e40af;
+		}
+		ul.tabs a.active {
+			background-color: white;
+			color: #1d4ed8;
+			border: 1px solid #ccc;
+			border-bottom: none;
+		}
+		.content {
+			background-color: white;
+			padding: 1rem;
+			border: 1px solid #ccc;
+			border-top: none;
+			margin-top: -1px;
+		}
+		[x-cloak] {
+			display: none !important;
+		}
+	</style>
+</head>
+<body>
+	<div class="container" x-data="{ tab: 'tab1' }">
+		<h2>Onglets</h2>
+
+		<ul class="tabs">
+			<li><a href="#" :class="{ 'active': tab === 'tab1' }" @click.prevent="tab = 'tab1'">HTML</a></li>
+			<li><a href="#" :class="{ 'active': tab === 'tab2' }" @click.prevent="tab = 'tab2'">CSS</a></li>
+			<li><a href="#" :class="{ 'active': tab === 'tab3' }" @click.prevent="tab = 'tab3'">JavaScript</a></li>
+		</ul>
+
+		<div class="content">
+			<div x-show="tab === 'tab1'" x-cloak>
+				<strong>HTML.</strong> Langage de balisage qui décrit la structure de la page :
+				titres, paragraphes, listes, tableaux, formulaires...
+			</div>
+			<div x-show="tab === 'tab2'" x-cloak>
+				<strong>CSS.</strong> Feuilles de style qui gèrent la présentation : couleurs,
+				polices, marges, mise en page avec flexbox...
+			</div>
+			<div x-show="tab === 'tab3'" x-cloak>
+				<strong>JavaScript.</strong> Langage exécuté par le navigateur pour rendre la page dynamique.
+				Alpine.js est un petit framework qui s'écrit directement dans les balises HTML.
+			</div>
+		</div>
+	</div>
+</body>
+</html>
