@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" x-data="{ open: false }">
+<head>
+	<meta charset="UTF-8">
+	<title>Menu déroulant</title>
+	<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+	<style>
+		body {
+			padding: 2rem;
+			font-family: sans-serif;
+		}
+		.menu {
+			overflow: hidden;
+			max-height: 0;
+			opacity: 0;
+			width: 200px;
+			border: 1px solid #ddd;
+			transition: max-height 0.4s ease, opacity 0.3s ease;
+		}
+		.menu.show {
+			max-height: 200px;
+			opacity: 1;
+		}
+		.menu-item {
+			padding: 0.5rem;
+			border-bottom: 1px solid #ddd;
+		}
+		.menu-item:last-child {
+			border-bottom: none;
+		}
+	</style>
+</head>
+<body>
+	<div>
+		<!-- {{ Menu }} dans le PDF c'est de la syntaxe Vue, en Alpine on met juste le texte -->
+		<button @click="open = !open">
+			Menu <span x-text="open ? '▲' : '▼'"></span>
+		</button>
+
+		<div class="menu" :class="{ 'show': open }">
+			<div class="menu-item">Accueil</div>
+			<div class="menu-item">À propos</div>
+			<div class="menu-item">Contact</div>
+		</div>
+	</div>
+</body>
+</html>
